@@ -4,9 +4,11 @@ import "@fontsource-variable/jetbrains-mono";
 
 interface Props {
 	class: string;
+	/** Set to false for pages that must not enter the Pagefind index (e.g. unlisted posts). */
+	pagefindBody?: boolean;
 }
-const className = Astro.props.class;
+const { class: className, pagefindBody = true } = Astro.props;
 ---
-<div data-pagefind-body class={`prose dark:prose-invert prose-base max-w-none! custom-md ${className}`}>
+<div data-pagefind-body={pagefindBody ? "" : undefined} class={`prose dark:prose-invert prose-base max-w-none! custom-md ${className}`}>
     <slot/>
 </div>

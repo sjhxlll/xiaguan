@@ -51,6 +51,8 @@ const aiWalineUserIds = serviceConfig.aiWalineUserIds;
 ---
 <!-- Waline -->
 <div class="relative w-full">
+  <!-- 沿用旧站评论区的审核提示。 -->
+  <div class="comment-notice" role="note">💡 评论需审核</div>
   <div
     id="waline"
     data-waline-root
@@ -64,6 +66,25 @@ const aiWalineUserIds = serviceConfig.aiWalineUserIds;
     data-waline-ai-user-ids={JSON.stringify(aiWalineUserIds)}
   ></div>
 </div>
+
+<style>
+	.comment-notice {
+		margin-bottom: 1rem;
+		padding: 0.75rem 1rem;
+		border: 1px solid #0ea5e9;
+		border-radius: 0.5rem;
+		background-color: #f0f9ff;
+		color: #0369a1;
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	:global(html.dark) .comment-notice {
+		border-color: #0284c7;
+		background-color: #082f49;
+		color: #7dd3fc;
+	}
+</style>
 
 <style is:global>
 	#waline {

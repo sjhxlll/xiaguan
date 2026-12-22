@@ -45,7 +45,7 @@ import CentennialRelatedReading from "@/components/article/CentennialRelatedRead
 import "@/styles/jiangyue-centennial.css";
 
 export async function getStaticPaths() {
-	const blogEntries = await getSortedPosts();
+	const blogEntries = await getSortedPosts({ includeUnlisted: true });
 	return blogEntries.map((entry) => {
 		// 将 id 转换为 slug（移除扩展名）以匹配路由参数
 		const slug = removeFileExtension(entry.id);
@@ -240,6 +240,7 @@ if (entry.id.startsWith("monthly-")) {
   description={entry.data.description}
   lang={entry.data.lang}
   setOGTypeArticle={true}
+  robotsNoindex={entry.data.unlisted}
   postSlug={entry.id}
   postAiPolished={entry.data.aiPolished}
   postImageColor={entry.data.imageColor}
@@ -257,11 +258,12 @@ if (entry.id.startsWith("monthly-")) {
     type="application/ld+json"
     set:html={JSON.stringify(jsonLd)}
   />
-  <div
-    class="flex w-full rounded-(--radius-large) overflow-hidden relative mb-4"
-  >
+      <div
+        class="flex w-full rounded-(--radius-large) overflow-hidden relative mb-4"
+      >
     <div
       id="post-container"
+      data-pagefind-ignore={entry.data.unlisted ? "all" : undefined}
       class:list={[
         "card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
         {},
@@ -319,9 +321,9 @@ if (entry.id.startsWith("monthly-")) {
       <!-- title -->
       <div class="relative onload-animation">
         <div
-          data-pagefind-body
-          data-pagefind-weight="10"
-          data-pagefind-meta="title"
+          data-pagefind-body={entry.data.unlisted ? undefined : ""}
+          data-pagefind-weight={entry.data.unlisted ? undefined : "10"}
+          data-pagefind-meta={entry.data.unlisted ? undefined : "title"}
           class:list={[
             "transition w-full block font-bold mb-3 text-3xl md:text-[2.25rem]/[2.75rem] text-black/90 dark:text-white/90 md:before:w-1 before:h-5 before:rounded-md before:bg-(--primary) before:absolute before:top-3 before:-left-4.5",
             forcePostTitleBreak && "post-title-force-break",
@@ -385,7 +387,7 @@ if (entry.id.startsWith("monthly-")) {
 
       {entry.data.password ? (
         <EncryptedPost password={entry.data.password} slug={entry.id} hint={entry.data.passwordHint}>
-          <Markdown class={markdownClass}>
+          <Markdown class={markdownClass} pagefindBody={!entry.data.unlisted}>
             <Content />
           </Markdown>
 
@@ -475,12 +477,12 @@ if (entry.id.startsWith("monthly-")) {
         <>
           {entry.id === "in-grandmas-white-hair-i-saw-time" ? (
             <GrandmaTimeFilm client:load>
-              <Markdown slot="plain" class={markdownClass}>
+              <Markdown slot="plain" class={markdownClass} pagefindBody={!entry.data.unlisted}>
                 <Content />
               </Markdown>
             </GrandmaTimeFilm>
           ) : (
-            <Markdown class={markdownClass}>
+            <Markdown class={markdownClass} pagefindBody={!entry.data.unlisted}>
               <Content />
             </Markdown>
           )}

@@ -31,6 +31,7 @@ import I18nKey from "./src/i18n/i18nKey";
 import { i18n } from "./src/i18n/translation";
 import { fontProviders } from "astro/config";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
+import { LinkCardComponent } from "./src/plugins/rehype-component-link-card.mjs";
 import rehypeEmailProtection from "./src/plugins/rehype-email-protection.mjs";
 import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
 import rehypeFigure from "./src/plugins/rehype-figure.mjs";
@@ -245,6 +246,23 @@ export default defineConfig({
 					return false;
 				}
 
+				// unlisted 文章可直链访问，但不进入 sitemap。
+				// 与 src/content/posts 下 frontmatter 的 unlisted: true 保持同步。
+				const unlistedPostPaths = new Set([
+					"/posts/second/jiaolang/",
+					"/posts/super-simple-test/",
+					"/posts/反代ao3/",
+				]);
+				let decodedPathname = pathname;
+				try {
+					decodedPathname = decodeURIComponent(pathname);
+				} catch {
+					// 非法转义交由其他 sitemap 过滤规则处理。
+				}
+				if (unlistedPostPaths.has(decodedPathname)) {
+					return false;
+				}
+
 				return true;
 			},
 		}),
@@ -282,6 +300,7 @@ export default defineConfig({
 					{
 						components: {
 							github: GithubCardComponent,
+							"link-card": LinkCardComponent,
 						},
 					},
 				],

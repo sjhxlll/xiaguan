@@ -8,6 +8,8 @@ type PostData = {
 	published: Date;
 	updated?: Date;
 	draft: boolean;
+	/** 可从直链访问，但不进入公开文章列表、归档、分类、标签、推荐、RSS、sitemap 与站内搜索。 */
+	unlisted: boolean;
 	description: string;
 	aiSummary: string;
 	aiPolished: boolean;
@@ -41,6 +43,7 @@ const postsCollection: PostsCollection = defineCollection({
 		published: z.date(),
 		updated: z.date().optional(),
 		draft: z.boolean().optional().default(false),
+		unlisted: z.boolean().optional().default(false),
 		description: z.string().optional().default(""),
 		aiSummary: z.string().optional().default(""),
 		aiPolished: z.boolean().optional().default(true),

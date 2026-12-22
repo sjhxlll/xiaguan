@@ -40,6 +40,13 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 友链
 	links.push(LinkPresets.Friends);
 
+	// 旧站导航中的「主页」外链，指向主站（不是本站首页）。
+	links.push({
+		name: "主页",
+		url: "https://www.xomoe.cn",
+		external: true,
+	});
+
 	// 朋友圈
 	links.push(LinkPresets.Moments);
 

@@ -6,35 +6,31 @@ const SITE_LANG = "zh_CN";
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "Aemeath",
+	title: "xagunelのblog",
 
 	// 站点副标题
-	subtitle: "请填写自己的站点副标题",
+	subtitle: "时矫首而遐观",
 
 	// Aemeath 主题版本
 	themeVersion: "V4.3.0",
 
 	// 站点 URL
-	site_url: "https://example.com",
+	site_url: "https://blog.xomoe.cn",
 
 	// 站点描述
-	description:
-		"基于 Astro 与 Svelte 的个人博客，请填写自己的站点介绍。",
+	description: "时矫首而遐观",
 
 	// 站点关键词
 	keywords: [
-		"Aemeath",
-		"Astro",
-		"ACGN",
+		"xagunel",
 		"博客",
-		"技术博客",
-		"静态博客",
+		"时矫首而遐观",
 	],
 
 	// 主题色
 	themeColor: {
 		// 主题色的默认色相，范围从 0 到 360。例如：红色：0，青色：200，蓝绿色：250，粉色：345
-		hue: 250,
+		hue: 225,
 		// 是否对访问者隐藏主题色选择器
 		fixed: false,
 		// 默认模式："light" 亮色，"dark" 暗色，"system" 跟随系统
@@ -57,20 +53,20 @@ export const siteConfig: SiteConfig = {
 	// Favicon 配置
 	favicon: [
 		{
-			src: "/favicon/xiaoai-avatar-512.png?v=20261028",
-			sizes: "512x512",
+			src: "/favicon/fav-32.png",
+			sizes: "32x32",
 		},
 		{
-			src: "/favicon/xiaoai-avatar-192.png?v=20261028",
-			sizes: "192x192",
+			src: "/favicon/fav-128.png",
+			sizes: "128x128",
 		},
 		{
-			src: "/favicon/xiaoai-avatar-180.png?v=20261028",
+			src: "/favicon/fav-180.png",
 			sizes: "180x180",
 		},
 		{
-			src: "/favicon/xiaoai-avatar-32.png?v=20261028",
-			sizes: "32x32",
+			src: "/favicon/fav-192.png",
+			sizes: "192x192",
 		},
 	],
 
@@ -84,11 +80,11 @@ export const siteConfig: SiteConfig = {
 		// 4. 网络图片: { type: "url", value: "https://example.com/logo.png", alt: "Logo" }
 		logo: {
 			type: "image",
-			value: "/assets/ai-xiaoai-avatar.png?v=20261028",
-			alt: "Aemeath",
+			value: "/assets/touxiang.png",
+			alt: "xagunelのblog",
 		},
 		// 导航栏标题
-		title: "Aemeath",
+		title: "xagunelのblog",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中
@@ -100,7 +96,9 @@ export const siteConfig: SiteConfig = {
 	},
 
 	// 站点开始日期，用于统计运行天数
-	siteStartDate: "2026-01-01",
+	// 旧仓库最早的提交日期；
+	// 旧主题没有运行天数配置，因此这是可核实的建站日期。
+	siteStartDate: "2025-07-21",
 
 	// 站点时区（IANA 时区字符串），用于格式化bangumi、rss里的构建日期时间等等..
 	// 示例："Asia/Shanghai", "UTC", 如果为空，则按照构建服务器的时区进行时区转换

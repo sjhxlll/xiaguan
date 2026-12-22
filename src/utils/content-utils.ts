@@ -3,10 +3,20 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
 
+type GetPostsOptions = {
+	/** 仅路由生成、前后篇导航等需要直接访问的场景设为 true。 */
+	includeUnlisted?: boolean;
+};
+
 // // Retrieve posts and sort them by publication date
-async function getRawSortedPosts() {
+async function getRawSortedPosts(options: GetPostsOptions = {}) {
 	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		const isPublished = import.meta.env.PROD ? data.draft !== true : true;
+		// unlisted 相当于旧站的隐藏文章：保留文章直链，但不出现在任何公开聚合中。
+		return (
+			isPublished &&
+			(options.includeUnlisted === true || data.unlisted !== true)
+		);
 	});
 
 	const sorted = allBlogPosts.sort((a, b) => {
@@ -27,8 +37,10 @@ async function getRawSortedPosts() {
 	return sorted;
 }
 
-export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
-	const sorted = await getRawSortedPosts();
+export async function getSortedPosts(
+	options: GetPostsOptions = {},
+): Promise<CollectionEntry<"posts">[]> {
+	const sorted = await getRawSortedPosts(options);
 
 	for (let i = 1; i < sorted.length; i++) {
 		sorted[i].data.nextSlug = sorted[i - 1].id;
@@ -63,7 +75,10 @@ export type Tag = {
 
 export async function getTagList(): Promise<Tag[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return (
+			(import.meta.env.PROD ? data.draft !== true : true) &&
+			data.unlisted !== true
+		);
 	});
 
 	const countMap: { [key: string]: number } = {};
@@ -90,7 +105,10 @@ export type Category = {
 
 export async function getCategoryList(): Promise<Category[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return (
+			(import.meta.env.PROD ? data.draft !== true : true) &&
+			data.unlisted !== true
+		);
 	});
 	const count: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
@@ -166,7 +184,10 @@ export async function getRelatedPosts(
 	maxCount = 5,
 ): Promise<PostForList[]> {
 	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
+		return (
+			(import.meta.env.PROD ? data.draft !== true : true) &&
+			data.unlisted !== true
+		);
 	});
 
 	// 排除自身和加密文章
