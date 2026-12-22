@@ -1,0 +1,26 @@
+---
+title: Include Video in the Posts
+published: 2023-08-01T19:59:00
+description: This post demonstrates how to include embedded video in a blog post.
+tags: [Example, Video]
+category: 技术折腾
+draft: false
+unlisted: false
+aiSummary: "这是一篇演示如何在文章中嵌入外部视频的示例。作者给出 YouTube 与 Bilibili 两种 iframe 写法，说明只需复制平台生成的嵌入代码粘贴进 Markdown 文件即可播放，并附上可直接对照的完整代码示例。"
+---
+
+Just copy the embed code from YouTube or other platforms, and paste it in the markdown file.
+
+```yaml
+---
+title: Include Video in the Post
+published: 2023-10-19
+// ...
+---
+
+<iframe width="100%" height="468" src="https://www.youtube.com/embed/5gIf0_xpFPI?si=N1WTorLKL0uwLsU_" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+```
+
+## Bilibili
+
+<iframe width="100%" height="468" src="//player.bilibili.com/player.html?bvid=BV1fK4y1s7Qf&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>

@@ -1,0 +1,31 @@
+---
+title: 宝塔面板使用记录
+published: 2025-09-03T17:19:15
+description: 纯ipv6 vps
+tags: [宝塔,ipv6]
+category: 技术折腾
+draft: false
+unlisted: false
+aiSummary: "因 1Panel 在国外应用商店更新缓慢，作者在纯 IPv6 VPS 上改用宝塔面板。文章给出手动开启 IPv6 监听的命令与宝塔安装脚本，并吐槽这台 53 元的 VPS 延迟高、装应用慢，配置看着唬人实则并不好用。"
+---
+
+## 前言
+其实1panel还挺轻量的，但是在国外好像更新的应用商店速度太慢了（法国）。被迫换成了宝塔。
+
+1panel如果在纯ipv6的情况下自己会检测，监听ipv6
+
+但是宝塔需要自己手动开启
+
+```
+echo “True” > /www/server/panel/data/ipv6.pl
+```
+
+附带宝塔通用安装脚本
+
+```
+if [ -f /usr/bin/curl ];then curl -sSO https://download.bt.cn/install/install_panel.sh;else wget -O install_panel.sh https://download.bt.cn/install/install_panel.sh;fi;bash install_panel.sh ed8484bec
+```
+
+## 结尾
+ps：
+这一年53块的vps感觉真的很垃圾，延迟很大，网速也没多快。也就1h2g看着比较唬人。但是宝塔安装应用的速度也是真慢。

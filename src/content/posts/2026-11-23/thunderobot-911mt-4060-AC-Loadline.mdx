@@ -1,0 +1,53 @@
+---
+title: 蓝天模具：V158RNX-HL 雷神911mt i712650H+4060 AC Loadline
+published: 2026-11-23T13:14:06
+description: 在不断尝试后，终于实现了911mt的超频。虽然只是简单的调了AC loadline
+tags: [AC Loadline,雷神]
+category: 技术折腾
+draft: false
+unlisted: false
+aiSummary: 本文是蓝天 V158RNX-HL 模具雷神 911mt（i7-12650H + RTX4060）的 BIOS 解锁后 AC Loadline 调教记录。该机型 AC Loadline 默认值230，不同于微星等品牌常见值；作者依次下调参数并记录电压、频率、R23 跑分，发现降压能拉高显示频率，但参数过低后跑分反而大幅下降。原因包括CEP触发时钟拉伸、供电瞬时掉压超标、CEP 干扰大小核调度三点，区分了 “监控平均电压” 和 CPU保护机制关注的瞬时压降的差异。
+---
+
+## 前言
+
+在解锁bios之后，终于可以尝试对笔记本进行调教了。本次主要尝试修改 AC Loadline 观察性能变化。
+
+## 操作过程
+<iframe width="100%" height="468" src="//player.bilibili.com/player.html?bvid=BV11X4y14795&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"> </iframe>
+观看了b站笔吧的教程，首先在bios里发现了雷神的AC Loadline默认数值是230，根本不是常见的数值
+```
+微星笔记本默认1.1mΩ
+其它家笔记本默认1.7mΩ
+```
+ps：雷神还是有点杂鱼。
+从230-90，不断下调。
+| AC/DC Loadline | 平均电压 | 平均核心频率 | R23跑分 |
+| :---: | :---: | :---: | :---: |
+| 170 | / | 2.5GHz | 10464 |
+| 140 | / | 2616MHz | 10201 |
+| 110 | / | 2616MHz | 10089 |
+| 90 | 0.962V | 2683MHz | 8786 |
+| 70 | 0.992V | 2893MHz | 7079 |
+
+降压确实可以让频率上升，但是下降多了，cinebench跑分反而低了。这就是
+1. CEP 侦测到：实际供电电压相对于 CPU 预期的 VID 偏低 → 不直接一刀切降最大频率，而是开启「**时钟拉伸（clock stretching）**」
+   - 表面读数：报告出来的平均频率数字还很漂亮，甚至更高；
+   - 底层：CPU 在偷偷插入空周期！！指令并不是每一个时钟周期都在干活，一部分周期直接摸鱼；
+   - 结果：HWiNFO 读到的频率数字好看，但实际有效指令吞吐量暴跌 → R23 直接掉分。
+
+> 
+> 简单比喻：
+> 看上去钟表滴答得更快了，但是滴答十下里面有三下在划水，真正干活的节拍反而少了。
+
+2. 补充一个叠加因素：
+   - 到 90、70 这两档，LL 压得太狠，供电的瞬态掉压超标；
+   - 哪怕你看到的平均电压不低（0.992 V），**瞬间的电压下探才是 CEP 的触发源，不是平均电压！**
+   - 平均电压 ≠ 瞬时尖峰掉压，CEP 盯的是那个瞬间的缺口。
+3. 还有 P/E 核调度的小坑：
+就算 P 核频率上去了，如果 CEP 扰动大小核调度，E 核时不时被限制，多核总分也会往下掉。
+
+## 参考文献
+::link-card{url="https://blog.xomoe.cn/posts/2026-11-23/thunderobot-911mt-4060-bios-unlock/" title="雷神911mt i712650H+4060 解锁bios" description="参见这篇进行解锁BIOS的操作"}
+
+[豆包超频名不虚传}(www.doubao.com)
