@@ -8,6 +8,8 @@ import type { WidgetComponentConfig } from "@/types/config";
 
 const config = announcementConfig;
 const links = config.links ?? (config.link ? [config.link] : []);
+const hasVisibleContent = Boolean(config.title?.trim() || config.content?.trim());
+const visibleLinks = links.filter((link) => link.enable !== false);
 
 interface Props {
 	class?: string;
@@ -20,13 +22,15 @@ const showTitle = widgetConfig?.showTitle !== false;
 ---
 
 <!-- 组件显示现在由sidebarLayoutConfig统一控制，无需检查config.enable -->
-<WidgetLayout
-  name={config.title || i18n(I18nKey.announcement)}
-  showTitle={showTitle}
-  id="announcement"
-  class={["announcement-card", className].filter(Boolean).join(" ")}
-  style={style}
->
+{
+  (hasVisibleContent || visibleLinks.length > 0) && (
+    <WidgetLayout
+      name={config.title || i18n(I18nKey.announcement)}
+      showTitle={showTitle}
+      id="announcement"
+      class={["announcement-card", className].filter(Boolean).join(" ")}
+      style={style}
+    >
   <div>
     <!-- 公告栏内容 -->
     <div class="text-neutral-600 dark:text-neutral-300 leading-relaxed mb-3 whitespace-pre-line">
@@ -39,7 +43,7 @@ const showTitle = widgetConfig?.showTitle !== false;
         {
           links.map(
             (link) =>
-              link.enable !== false && (
+            link.enable !== false && (
                 <a
                   href={link.url}
                   target={link.external ? "_blank" : "_self"}
@@ -66,7 +70,9 @@ const showTitle = widgetConfig?.showTitle !== false;
       }
     </div>
   </div>
-</WidgetLayout>
+    </WidgetLayout>
+  )
+}
 
 <style>
   :global(widget-layout.announcement-card #announcement) {

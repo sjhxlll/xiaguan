@@ -586,7 +586,7 @@ const {
 						statElements.some((element) =>
 							["todayVisitors", "todayPageviews"].includes(element.getAttribute("data-umami-stat")),
 						))) ||
-				(needsFriendSitePageviews && lifetimeMode);
+					(needsSitePageviews && lifetimeMode);
 			const needsFriendClickCounts = Boolean(document.querySelector("[data-friend-clicks-for]"));
 			if (!needsViews && !needsStats && !needsFriendClickCounts) return;
 

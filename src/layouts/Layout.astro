@@ -8,13 +8,12 @@ import FriendsRuntimeManager from "@components/friends/FriendsRuntimeManager.ast
 import ChangelogManager from "@components/features/ChangelogManager.astro";
 import FancyboxManager from "@components/features/FancyboxManager.astro";
 import FontSetup from "@components/features/FontSetup.astro";
-import MusicManager from "@components/features/MusicManager.astro";
+import MusicPlayer from "@components/features/MusicPlayer.astro";
 import RecommendedStarFlowManager from "@components/features/RecommendedStarFlowManager.astro";
 import SakuraEffect from "@components/features/SakuraEffect.astro";
 import VisitorDefaultsSync from "@components/features/VisitorDefaultsSync.astro";
 import WallpaperBootstrap from "@components/features/WallpaperBootstrap.astro";
 import WalineManager from "@components/features/WalineManager.astro";
-import WelcomeToast from "@components/features/WelcomeToast.astro";
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
 import ThemeBootstrap from "@/components/themes/ThemeBootstrap.astro";
 
@@ -652,6 +651,10 @@ const canonicalUrl = new URL(
 
     <!-- Font Setup (Astro Font API) -->
     <FontSetup />
+    <!-- 用户旧站使用的 APlayer + Meting（固定版本，本地托管） -->
+    <link rel="stylesheet" href="/vendor/aplayer/APlayer.min.css" />
+    <script is:inline defer data-swup-ignore-script src="/vendor/aplayer/APlayer.min.js"></script>
+    <script is:inline defer data-swup-ignore-script src="/vendor/meting/Meting.min.js"></script>
   </head>
   <body
     class="min-h-screen"
@@ -671,17 +674,17 @@ const canonicalUrl = new URL(
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
     {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
     <ConfigCarrier />
-    <MusicManager />
     <slot />
+    <!-- 旧站全局音乐播放器：放在 Swup 容器之外，切页时保留同一个播放实例 -->
+    <div id="global-music-player" class="fixed bottom-4 right-4 z-40 max-w-sm">
+      <MusicPlayer />
+    </div>
     <div id="route-white-screen" aria-hidden="true"></div>
 
 
 
     <!-- Sakura Effect -->
     <SakuraEffect />
-
-    <!-- Welcome Toast -->
-    <WelcomeToast />
 
     <!-- Fancybox Manager -->
     <FancyboxManager />
@@ -852,6 +855,44 @@ const canonicalUrl = new URL(
 
     body.sticky-navbar #top-row {
       height: 4.5rem !important;
+    }
+  }
+</style>
+
+<style is:global>
+  /* 沿用旧站全局音乐播放器的位置、阴影和入场动画 */
+  #global-music-player {
+    width: min(24rem, calc(100vw - 2rem));
+    pointer-events: auto;
+    transition: all 300ms ease-in-out;
+  }
+
+  #global-music-player .card-base {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    animation: global-music-player-slide-in-up 0.5s ease-out 0.3s both;
+  }
+
+  #global-music-player .aplayer {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    #global-music-player {
+      right: 0.5rem;
+      bottom: 0.5rem;
+      width: calc(100vw - 1rem);
+      max-width: calc(100vw - 1rem);
+    }
+  }
+
+  @keyframes global-music-player-slide-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 </style>

@@ -1,8 +1,9 @@
 import type { AnnouncementConfig } from "../types/announcementConfig";
 
+// 不使用模板的欢迎公告。保留空配置，之后可以直接在这里填写自己的公告。
 export const announcementConfig: AnnouncementConfig = {
-	title: "欢迎使用 Aemeath",
-	content: "请先填写 src/config 中的站点配置，再添加自己的文章和数据。",
-	closable: true,
-	links: [{ enable: true, text: "配置说明", url: "https://github.com/Jarvis0227/Aemeath#内容与配置", external: true }],
+	title: "",
+	content: "",
+	closable: false,
+	links: [],
 };
