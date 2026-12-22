@@ -4,6 +4,12 @@ interface Props {
 	shareApiBase: string;
 	historicalVisitors?: number;
 	historicalPageviews?: number;
+	lifetimeMode?: boolean;
+	ledgerVisitors?: number;
+	ledgerPageviews?: number;
+	ledgerLatestDay?: string;
+	ledgerLatestVisitors?: number;
+	ledgerLatestPageviews?: number;
 	localPreview?: boolean;
 }
 
@@ -12,11 +18,32 @@ const {
 	shareApiBase,
 	historicalVisitors = 0,
 	historicalPageviews = 0,
+	lifetimeMode = false,
+	ledgerVisitors = 0,
+	ledgerPageviews = 0,
+	ledgerLatestDay = "",
+	ledgerLatestVisitors = 0,
+	ledgerLatestPageviews = 0,
 	localPreview = false,
 } = Astro.props;
 ---
 
-<script is:inline define:vars={{ shareId, shareApiBase, historicalVisitors, historicalPageviews, localPreview }}>
+<script
+	is:inline
+	define:vars={{
+		shareId,
+		shareApiBase,
+		historicalVisitors,
+		historicalPageviews,
+		lifetimeMode,
+		ledgerVisitors,
+		ledgerPageviews,
+		ledgerLatestDay,
+		ledgerLatestVisitors,
+		ledgerLatestPageviews,
+		localPreview,
+	}}
+>
 	(() => {
 		const namespace = "__rainztUmamiMetrics";
 		const shareCacheKey = "rainzt:umami:share";
@@ -44,6 +71,12 @@ const {
 		const apiBase = String(shareApiBase || "").replace(/\/+$/, "");
 		const historicalVisitorCount = Math.max(0, Math.floor(Number(historicalVisitors) || 0));
 		const historicalPageviewCount = Math.max(0, Math.floor(Number(historicalPageviews) || 0));
+		const ledgerVisitorCount = Math.max(0, Math.floor(Number(ledgerVisitors) || 0));
+		const ledgerPageviewCount = Math.max(0, Math.floor(Number(ledgerPageviews) || 0));
+		const ledgerSnapshotMatchesToday = () => {
+			const beijingNow = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+			return Boolean(ledgerLatestDay) && ledgerLatestDay === beijingNow;
+		};
 		const localPreviewHosts = new Set(["localhost", "127.0.0.1", "::1", "0.0.0.0"]);
 		const numberAnimationFrames = new WeakMap();
 		const animationClockKey = "__rainztAnalyticsAnimationClock";
@@ -417,7 +450,25 @@ const {
 			});
 		}
 
+		function getLifetimeTotals(todayStats) {
+			let visitors = ledgerVisitorCount + historicalVisitorCount;
+			let pageviews = ledgerPageviewCount + historicalPageviewCount;
+			const subtractTodaySnapshot = ledgerSnapshotMatchesToday();
+			const liveVisitors = Number(todayStats?.visitors);
+			const livePageviews = Number(todayStats?.pageviews);
+			if (todayStats && Number.isFinite(liveVisitors)) {
+				visitors = Math.max(0, visitors - (subtractTodaySnapshot ? Math.max(0, Math.floor(Number(ledgerLatestVisitors) || 0)) : 0));
+				visitors += Math.max(0, Math.floor(liveVisitors));
+			}
+			if (todayStats && Number.isFinite(livePageviews)) {
+				pageviews = Math.max(0, pageviews - (subtractTodaySnapshot ? Math.max(0, Math.floor(Number(ledgerLatestPageviews) || 0)) : 0));
+				pageviews += Math.max(0, Math.floor(livePageviews));
+			}
+			return { visitors, pageviews };
+		}
+
 		function renderSiteStats(stats, todayStats) {
+			const lifetime = lifetimeMode ? getLifetimeTotals(todayStats) : null;
 			document.querySelectorAll('[data-umami-stat="todayVisitors"]').forEach((element) => {
 				if (todayStats) renderStatValue(element, todayStats.visitors);
 			});
@@ -425,10 +476,12 @@ const {
 				if (todayStats) renderStatValue(element, todayStats.pageviews);
 			});
 			document.querySelectorAll('[data-umami-stat="visitors"]').forEach((element) => {
-				if (stats) renderStatValue(element, (Number(stats.visitors) || 0) + historicalVisitorCount);
+				if (lifetime) renderStatValue(element, lifetime.visitors);
+				else if (stats) renderStatValue(element, (Number(stats.visitors) || 0) + historicalVisitorCount);
 			});
 			document.querySelectorAll('[data-umami-stat="pageviews"]').forEach((element) => {
-				if (stats) renderStatValue(element, (Number(stats.pageviews) || 0) + historicalPageviewCount);
+				if (lifetime) renderStatValue(element, lifetime.pageviews);
+				else if (stats) renderStatValue(element, (Number(stats.pageviews) || 0) + historicalPageviewCount);
 			});
 		}
 
@@ -451,9 +504,9 @@ const {
 			renderFriendClickBadges();
 		}
 
-		function renderFriendSitePageviews(stats) {
-			if (!stats) return;
-			const count = (Number(stats.pageviews) || 0) + historicalPageviewCount;
+		function renderFriendSitePageviews(stats, todayStats) {
+			if (!lifetimeMode && !stats) return;
+			const count = lifetimeMode ? getLifetimeTotals(todayStats).pageviews : (Number(stats.pageviews) || 0) + historicalPageviewCount;
 			document.querySelectorAll("[data-friend-site-pageviews]").forEach((element) => {
 				element.textContent = formatFriendCount(count);
 				const badge = element.closest(".friend-click-count");
@@ -526,9 +579,14 @@ const {
 			const statElements = blockLocalStats ? [] : [...document.querySelectorAll("[data-umami-stat]")];
 			const needsSitePageviews = Boolean(document.querySelector("[data-friend-site-pageviews]"));
 			const needsStats = statElements.length > 0 || needsSitePageviews;
-			const needsTodayStats = statElements.some((element) =>
-				["todayVisitors", "todayPageviews"].includes(element.getAttribute("data-umami-stat")),
-			);
+			const needsRetainedStats = needsStats && !lifetimeMode;
+			const needsTodayStats =
+				(needsStats &&
+					(lifetimeMode ||
+						statElements.some((element) =>
+							["todayVisitors", "todayPageviews"].includes(element.getAttribute("data-umami-stat")),
+						))) ||
+				(needsFriendSitePageviews && lifetimeMode);
 			const needsFriendClickCounts = Boolean(document.querySelector("[data-friend-clicks-for]"));
 			if (!needsViews && !needsStats && !needsFriendClickCounts) return;
 
@@ -538,7 +596,7 @@ const {
 				const dayStart = getBeijingDayStart(now);
 				const tasks = await Promise.allSettled([
 					needsViews ? getMetrics(share, forceRefresh) : Promise.resolve(null),
-					needsStats ? getStats(share, 0, now, "all", forceRefresh) : Promise.resolve(null),
+					needsRetainedStats ? getStats(share, 0, now, "all", forceRefresh) : Promise.resolve(null),
 					needsTodayStats
 						? getStats(share, dayStart, now, `today:${dayStart}`, forceRefresh)
 						: Promise.resolve(null),
@@ -553,8 +611,10 @@ const {
 				if (metrics) renderPageViews(metrics);
 				if (statElements.length > 0) renderSiteStats(stats, todayStats);
 				if (needsSitePageviews) {
-					if (stats) renderFriendSitePageviews(stats);
-					else document.querySelectorAll("[data-friend-site-pageviews]").forEach((element) => { element.textContent = "加载中"; });
+					if (stats || lifetimeMode) renderFriendSitePageviews(stats, todayStats);
+					else document.querySelectorAll("[data-friend-site-pageviews]").forEach((element) => {
+						element.textContent = "加载中";
+					});
 				}
 				if (friendClickCounts) renderFriendClickCounts(friendClickCounts);
 				if (!friendClickCounts && needsFriendClickCounts) {
@@ -569,6 +629,10 @@ const {
 				}
 			} catch {
 				markUnavailable();
+				if (lifetimeMode) {
+					renderSiteStats(null, null);
+					if (needsSitePageviews) renderFriendSitePageviews(null, null);
+				}
 			}
 		}
 

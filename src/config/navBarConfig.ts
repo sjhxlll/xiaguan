@@ -61,42 +61,14 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		children: [
 			// 相册
 			LinkPresets.Gallery,
-
-			// 账单
-			LinkPresets.Bills,
-
-			// 追番
-			LinkPresets.Anime,
-
-			// 番组计划
-			LinkPresets.Bangumi,
-
-			// 工具
-			LinkPresets.Tools,
 		],
 	});
 
-	// 关于及其子菜单
+	// 关于：独立的导航标签，直接进入关于页面。
 	links.push({
 		name: "关于",
-		url: "#",
+		url: "/about/",
 		icon: "material-symbols:info",
-		children: [
-			// 打赏
-			LinkPresets.Sponsor,
-
-			// 关于页面
-			LinkPresets.About,
-
-			// 动态表情
-			LinkPresets.Lottie,
-
-			// 项目更新日志
-			LinkPresets.Changelog,
-
-			// 博客更新日志
-			LinkPresets.BlogChangelog,
-		],
 	});
 
 	// 开往：独立博客友链接力，放在“关于”右侧
