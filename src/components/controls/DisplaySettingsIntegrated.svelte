@@ -87,19 +87,7 @@ const wallpaperPreviewModules = import.meta.glob<string>(
 	{ eager: true, import: "default", query: "?url" },
 );
 
-const nationalDayWallpaperPreviews: Record<string, string> = {
-	[homepageWallpaper]:
-		"/assets/images/wallpaper/thumbs/homepage-anniversary-fireworks.webp",
-	[alternateHomepageWallpaper]:
-		"/assets/images/wallpaper/thumbs/homepage-anniversary-blossoms.webp",
-	[mobileHomepageWallpaper]:
-		"/assets/images/wallpaper/thumbs/homepage-anniversary-mobile.webp",
-};
-
 function getWallpaperPreview(src: string): string {
-	if (nationalDayWallpaperPreviews[src]) {
-		return nationalDayWallpaperPreviews[src];
-	}
 	if (
 		src.startsWith("/assets/images/wallpaper/wallpaper-") &&
 		src.endsWith(".webp")

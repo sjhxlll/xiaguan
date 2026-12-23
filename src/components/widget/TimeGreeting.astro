@@ -56,7 +56,7 @@ const { class: className, style } = Astro.props;
 		</div>
 	</div>
 
-	<div class="time-greeting-image" role="img" aria-label="随机风景图">
+	<div class="time-greeting-image" role="img" aria-label="随机第五人格贺图">
 		<div class="time-greeting-image-placeholder" aria-hidden="true"></div>
 	</div>
 </time-greeting-widget>
@@ -189,7 +189,7 @@ const { class: className, style } = Astro.props;
 		flex: none;
 		background-image: var(
 			--time-greeting-image,
-			url("/assets/images/wallpaper/thumbs/wallpaper-18.webp")
+			url("/assets/images/wallpaper/identity-v/identity-v-desktop-01.webp")
 		);
 		background-position: center;
 		background-size: cover;
@@ -236,6 +236,8 @@ const { class: className, style } = Astro.props;
 </style>
 
 <script>
+	import { identityVDesktopWallpapers } from "@/config/backgroundWallpaper";
+
 	type GreetingPeriod = {
 		id: string;
 		message: string;
@@ -260,19 +262,9 @@ const { class: className, style } = Astro.props;
 		"SATURDAY",
 	];
 
-	const wutheringWavesImages = [
-		"01",
-		...Array.from({ length: 23 }, (_, index) =>
-			String(index + 25).padStart(2, "0"),
-		),
-	].map(
-		(index) =>
-			`/assets/images/wallpaper/thumbs/wallpaper-${index}.webp`,
-	);
-
-	function getRandomWutheringWavesImage(): string {
-		return wutheringWavesImages[
-			Math.floor(Math.random() * wutheringWavesImages.length)
+	function getRandomIdentityVGreetingImage(): string {
+		return identityVDesktopWallpapers[
+			Math.floor(Math.random() * identityVDesktopWallpapers.length)
 		];
 	}
 
@@ -327,13 +319,11 @@ const { class: className, style } = Astro.props;
 			if (this.imageInitialized) return;
 			this.imageInitialized = true;
 
-			const imageUrl = getRandomWutheringWavesImage();
+			const imageUrl = getRandomIdentityVGreetingImage();
 			const image = new Image();
 			image.onload = () => this.setLandscapeImage(imageUrl);
 			image.onerror = () =>
-				this.setLandscapeImage(
-					"/assets/images/wallpaper/thumbs/wallpaper-01.webp",
-				);
+				this.setLandscapeImage(identityVDesktopWallpapers[0]);
 			image.src = imageUrl;
 		}
 

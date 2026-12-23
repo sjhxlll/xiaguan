@@ -887,3 +887,26 @@ html[data-wallpaper-mode="fullscreen"] body:not(.wallpaper-initialized) .w-full.
         transition: top 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s !important;
     }
 }
+
+/*
+ * 手机首页横幅：用竖版身份系列贺图替换原先被大面积裁切的横版壁纸，
+ * 同时把可见高度从 65vh 收紧到 50vh。保持桌面端和各高度旧断点不变。
+ * 这里直接覆盖组件上的静态变量，避免 define:vars 生成的内联值抢占。
+ */
+@media (max-width: 767px) {
+    body.enable-banner #wallpaper-wrapper:not(.mobile-hide-banner) {
+        height: 50vh !important;
+        top: 0 !important;
+        transform: none !important;
+    }
+
+    /* 主内容父级仍从 35vh 开始；向上的动画偏移从 30vh 减为 15vh，
+       最终卡片仍只覆盖图片底部 3.5rem，不留下空档。 */
+    body.enable-banner .absolute.w-full.z-30:not(.no-banner-layout):not(.mobile-main-no-banner) #main-grid {
+        transform: translateY(15vh) !important;
+    }
+
+    body.enable-banner:not(.sticky-navbar) #top-row {
+        height: calc(50vh - 4.5rem) !important;
+    }
+}

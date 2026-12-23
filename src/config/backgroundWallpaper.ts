@@ -1,43 +1,27 @@
 import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
 
-export const homepageWallpaper = "/assets/images/wallpaper/homepage-anniversary-fireworks-20260930.webp";
-export const alternateHomepageWallpaper = "/assets/images/wallpaper/homepage-anniversary-blossoms.webp";
-export const mobileHomepageWallpaper = "/assets/images/wallpaper/homepage-anniversary-mobile-20260930.webp";
-const originalWallpaperImages = Array.from(
-	{ length: 24 },
+/**
+ * 第五人格官方贺图（来源：https://wiki.biligame.com/dwrg/贺图合集）。
+ * 桌面端使用横版插画，手机端单独使用竖版生日贺图，避免把横图裁成一条窄缝。
+ */
+const identityVWallpaperDirectory = "/assets/images/wallpaper/identity-v";
+export const identityVDesktopWallpapers: string[] = Array.from(
+	{ length: 8 },
 	(_, index) =>
-		`/assets/images/wallpaper/wallpaper-${String(index + 1).padStart(2, "0")}.webp`,
+		`${identityVWallpaperDirectory}/identity-v-desktop-${String(index + 1).padStart(2, "0")}.webp`,
+);
+const identityVMobileWallpapers = Array.from(
+	{ length: 5 },
+	(_, index) =>
+		`${identityVWallpaperDirectory}/identity-v-mobile-${String(index + 1).padStart(2, "0")}.webp`,
 );
 
-const importedWutheringWavesImages = Array.from(
-	{ length: 23 },
-	(_, index) =>
-		`/assets/images/wallpaper/wallpaper-${String(index + 25).padStart(2, "0")}.webp`,
-);
-
-const wutheringWavesWallpaperImages = [
-	originalWallpaperImages[0],
-	...importedWutheringWavesImages,
-];
-const otherWallpaperImages = originalWallpaperImages.slice(1);
-const desktopWallpaperImages = [
-	homepageWallpaper,
-	alternateHomepageWallpaper,
-	...wutheringWavesWallpaperImages,
-	...otherWallpaperImages,
-];
-
-const mobileOnlyWutheringWavesImages = Array.from(
-	{ length: 3 },
-	(_, index) =>
-		`/assets/images/wallpaper/wallpaper-mobile-${String(index + 1).padStart(2, "0")}.webp`,
-);
-const mobileWallpaperImages = [
- mobileHomepageWallpaper,
- ...mobileOnlyWutheringWavesImages,
-	...wutheringWavesWallpaperImages,
-	...otherWallpaperImages,
-];
+// 主题模式切换仍保留独立的身份系列素材；日常默认展示第五人格贺图。
+export const homepageWallpaper: string = identityVDesktopWallpapers[0];
+export const alternateHomepageWallpaper: string = identityVDesktopWallpapers[1];
+export const mobileHomepageWallpaper: string = identityVMobileWallpapers[1];
+export const defaultDesktopWallpaper: string = identityVDesktopWallpapers[4];
+export const defaultMobileWallpaper: string = identityVMobileWallpapers[0];
 
 export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 壁纸模式："banner" 横幅壁纸，"fullscreen" 全屏壁纸，"overlay" 全屏透明，"none" 纯色背景无壁纸
@@ -80,9 +64,9 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	 */
 	src: {
 		// 桌面背景图片（第一张作为默认壁纸）
-		desktop: "/assets/banner.webp",
+		desktop: defaultDesktopWallpaper,
 		// 移动背景图片（第一张作为默认壁纸）
-		mobile: "/assets/banner.webp",
+		mobile: defaultMobileWallpaper,
 		// 背景视频播放地址
 		// 支持单个视频路径（字符串）或多个视频循环（数组）
 		// 支持远程视频URL，本地视频请放在 public/assets/videos/ 目录下

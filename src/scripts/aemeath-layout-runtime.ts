@@ -9,12 +9,22 @@ import {
 	BANNER_HEIGHT,
 	BANNER_HEIGHT_EXTEND,
 	BANNER_HEIGHT_HOME,
+	MOBILE_BANNER_BREAKPOINT,
+	MOBILE_BANNER_HEIGHT,
+	MOBILE_BANNER_HEIGHT_HOME,
 	// MAIN_PANEL_OVERLAPS_BANNER_HEIGHT,
 } from "@/constants/constants";
 import { initLottieEmojis } from "@/scripts/lottie";
 import { pathsEqual, url } from "@/utils/url-utils";
 
 initLottieEmojis();
+
+const usesCompactBannerLayout = () =>
+	window.matchMedia(`(max-width: ${MOBILE_BANNER_BREAKPOINT}px)`).matches;
+const getBannerHeight = () =>
+	usesCompactBannerLayout() ? MOBILE_BANNER_HEIGHT : BANNER_HEIGHT;
+const getHomeBannerHeight = () =>
+	usesCompactBannerLayout() ? MOBILE_BANNER_HEIGHT_HOME : BANNER_HEIGHT_HOME;
 
 /* Preload fonts */
 // (async function() {
@@ -558,7 +568,7 @@ const setup = () => {
 			if (navbar && stickyNavbar) {
 				navbar.classList.remove("navbar-hidden");
 			} else if (bannerEnabled && navbar) {
-				const threshold = window.innerHeight * (BANNER_HEIGHT_HOME / 100) - 88;
+				const threshold = window.innerHeight * (getHomeBannerHeight() / 100) - 88;
 				if (document.documentElement.scrollTop >= threshold) {
 					navbar.classList.add("navbar-hidden");
 				}
@@ -1344,7 +1354,7 @@ function scrollFunction() {
 
 	syncScrollProgress();
 	const scrollTop = document.documentElement.scrollTop;
-	const bannerHeight = window.innerHeight * (BANNER_HEIGHT / 100);
+	const bannerHeight = window.innerHeight * (getBannerHeight() / 100);
 	const navbarElement = document.getElementById("navbar");
 
 	// Sticky spacing only changes when we cross the top of the page.
@@ -1369,7 +1379,7 @@ function scrollFunction() {
 			navbar.classList.remove("navbar-hidden");
 		}
 	} else if (bannerEnabled && navbar) {
-		const threshold = window.innerHeight * (BANNER_HEIGHT_HOME / 100) - 88;
+		const threshold = window.innerHeight * (getHomeBannerHeight() / 100) - 88;
 		const hidden = scrollTop >= threshold;
 		if (navbar.classList.contains("navbar-hidden") !== hidden) {
 			navbar.classList.toggle("navbar-hidden", hidden);

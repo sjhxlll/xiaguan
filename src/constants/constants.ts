@@ -15,6 +15,11 @@ export const WALLPAPER_BANNER = "banner",
 export const BANNER_HEIGHT = 35;
 export const BANNER_HEIGHT_EXTEND = 30;
 export const BANNER_HEIGHT_HOME: number = BANNER_HEIGHT + BANNER_HEIGHT_EXTEND;
+// 手机竖屏使用独立壁纸，首页横幅收紧到 50vh，避免占掉大半屏。
+export const MOBILE_BANNER_BREAKPOINT = 767;
+export const MOBILE_BANNER_HEIGHT_HOME = 50;
+export const MOBILE_BANNER_HEIGHT: number =
+	MOBILE_BANNER_HEIGHT_HOME - BANNER_HEIGHT_EXTEND;
 
 // The height the main panel overlaps the banner, unit: rem
 export const MAIN_PANEL_OVERLAPS_BANNER_HEIGHT = 3.5;
