@@ -1,4 +1,21 @@
 {
   "version": 1,
-  "colors": {}
+  "colors": {
+    "https://avatars.githubusercontent.com/u/44914786?s=48&v=4": {
+      "hue": 225,
+      "saturation": 10
+    },
+    "https://cdn.nodeimage.com/i/KQRBXuv26AANiJtGd6hyo4LDyw31tN9h.webp": {
+      "hue": 214,
+      "saturation": 32
+    },
+    "https://public-cdn.tomys.top/head.png": {
+      "hue": 0,
+      "saturation": 0
+    },
+    "https://www.qixz.cn/favicon.svg": {
+      "hue": 150,
+      "saturation": 55
+    }
+  }
 }

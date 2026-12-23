@@ -17,6 +17,7 @@ import { getFallbackFormat, getImageFormats } from "@/utils/image-utils";
 import { isHomePage } from "@/utils/layout-utils";
 import { url } from "@/utils/url-utils";
 import DropdownMenu from "./DropdownMenu.astro";
+import HomeNavigation from "./HomeNavigation.astro";
 import NavMenuPanel from "./NavMenuPanel.astro";
 
 const className = Astro.props.class;
@@ -173,6 +174,8 @@ if (isLocalSrcLogo) {
                 </button>
             </div>
         </div>
+        <!-- Navbar 在 Swup 切页间会被保留，因此首页导航始终渲染，由运行时同步的 data-is-home 控制显隐。 -->
+        <HomeNavigation links={links} />
         {musicPlayerConfig.showInNavbar && (
             <div id="music-nav-panel" class="float-panel float-panel-closed absolute transition-all right-16 p-2 pt-4.5 w-80 z-50">
                 <MusicPlayer />

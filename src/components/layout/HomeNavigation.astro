@@ -1,0 +1,185 @@
+---
+import ThemeSwitch from "@/components/themes/ThemeSwitch.astro";
+import type { NavBarLink } from "@/types/config";
+import DropdownMenu from "./DropdownMenu.astro";
+
+interface Props {
+	links: NavBarLink[];
+}
+
+const { links } = Astro.props;
+---
+
+{
+	links.length > 0 && (
+		<nav class="home-navigation" aria-label="首页导航">
+			<div class="home-navigation__dock">
+				{links.map((link) => (
+					<DropdownMenu link={link} class="home-navigation__item" />
+				))}
+				<ThemeSwitch id="aemeath-home-theme-switch" navigation />
+			</div>
+		</nav>
+	)
+}
+
+<style is:global>
+	/* 首页把导航平铺在顶栏下方，不再使用右上角的折叠菜单。 */
+	#navbar.firefly-navbar[data-is-home="true"] .nav-links {
+		display: none !important;
+	}
+
+	#navbar.firefly-navbar[data-is-home="true"] .nav-actions > .menu-btn {
+		display: none !important;
+	}
+
+	#navbar.firefly-navbar .home-navigation {
+		position: relative;
+		z-index: 1;
+		display: none;
+		justify-content: center;
+		margin-top: 0.5rem;
+		padding: 0 1rem;
+		pointer-events: auto;
+		transition:
+			opacity 160ms ease,
+			transform 200ms ease,
+			visibility 0s linear;
+	}
+
+	#navbar.firefly-navbar[data-is-home="true"] .home-navigation {
+		display: flex;
+	}
+
+	#navbar.firefly-navbar .home-navigation__dock {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.08rem;
+		max-width: min(100%, 68rem);
+		padding: 0.28rem;
+		border: 1px solid var(--navbar-module-border);
+		border-radius: 1.65rem;
+		background: var(--navbar-module-bg);
+		box-shadow: var(--navbar-module-shadow);
+		-webkit-backdrop-filter: blur(24px) saturate(1.25);
+		backdrop-filter: blur(24px) saturate(1.25);
+		box-sizing: border-box;
+	}
+
+	#navbar.firefly-navbar .home-navigation .dropdown-container,
+	#navbar.firefly-navbar .home-navigation .site-theme-switch {
+		position: relative;
+		display: flex !important;
+		flex: 0 0 auto;
+		align-items: center;
+	}
+
+	/* 主题面板贴着整条导航的右边缘展开，避免在窄屏上超出视口。 */
+	#navbar.firefly-navbar .home-navigation .site-theme-switch {
+		position: static;
+	}
+
+	#navbar.firefly-navbar .home-navigation .site-theme-switch__panel {
+		top: calc(100% + 0.45rem);
+		right: 0;
+	}
+
+	/* 滚动后只保留顶栏，导航在页面顶部显示，避免浮在正文上。 */
+	#navbar.firefly-navbar.scrolled .home-navigation,
+	#navbar.firefly-navbar.navbar-sticky-shadow .home-navigation {
+		visibility: hidden;
+		opacity: 0;
+		transform: translateY(-0.4rem);
+		pointer-events: none;
+		transition:
+			opacity 140ms ease,
+			transform 180ms ease,
+			visibility 0s linear 180ms;
+	}
+
+	/* 平板和手机使用更紧凑的文字胶囊，并让子菜单从整条导航下方展开，
+	   不压在下一行的图标上。 */
+	@media (max-width: 1023px) {
+		#navbar.firefly-navbar .home-navigation {
+			margin-top: 0.38rem;
+			padding: 0 0.5rem;
+		}
+
+		#navbar.firefly-navbar .home-navigation__dock {
+			gap: 0.12rem;
+			padding: 0.22rem;
+			border-radius: 1.45rem;
+		}
+
+		#navbar.firefly-navbar .home-navigation .dropdown-container {
+			position: static;
+		}
+
+		#navbar.firefly-navbar .home-navigation .nav-link {
+			height: 34px !important;
+			min-height: 34px !important;
+			min-width: 0 !important;
+			padding: 0 8px !important;
+			gap: 3px !important;
+			font-size: 14px !important;
+			line-height: 1.1;
+		}
+
+		#navbar.firefly-navbar .home-navigation .nav-link .nav-icon,
+		#navbar.firefly-navbar .home-navigation .site-theme-switch__heading > svg {
+			display: none !important;
+		}
+
+		#navbar.firefly-navbar .home-navigation .dropdown-arrow {
+			width: 0.9rem;
+			height: 0.9rem;
+			font-size: 0.95rem;
+		}
+
+		#navbar.firefly-navbar .home-navigation .site-theme-switch > summary {
+			width: auto !important;
+			height: 34px !important;
+			min-height: 34px !important;
+			padding: 0 8px !important;
+		}
+
+		#navbar.firefly-navbar .home-navigation .site-theme-switch__label {
+			display: inline !important;
+			font-size: inherit !important;
+		}
+
+		#navbar.firefly-navbar .home-navigation .site-theme-switch__heading {
+			gap: 3px;
+		}
+
+		#navbar.firefly-navbar .home-navigation .site-theme-switch__arrow {
+			width: 0.9rem;
+			height: 0.9rem;
+		}
+	}
+
+	/* 超窄屏再收紧胶囊内边距，让十个入口仍保持两行，而不是把主题单独挤到第三行。 */
+	@media (max-width: 359px) {
+		#navbar.firefly-navbar .home-navigation {
+			padding: 0 0.25rem;
+		}
+
+		#navbar.firefly-navbar .home-navigation__dock {
+			gap: 0.08rem;
+		}
+
+		#navbar.firefly-navbar .home-navigation .nav-link,
+		#navbar.firefly-navbar .home-navigation .site-theme-switch > summary {
+			padding: 0 5px !important;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#navbar.firefly-navbar .home-navigation {
+			transition: none;
+		}
+	}
+</style>
