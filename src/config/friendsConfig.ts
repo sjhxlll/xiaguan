@@ -74,7 +74,7 @@ export const friendsConfig: FriendLink[] = [
 	},
 	{
 		title: "朝朝听雨",
-		imgurl: "https://rainzt.cn/zzty.gif?v=20261130",
+		imgurl: "https://rainzt.cn/zzty.png",
 		desc: "物物而不物于物，念念而不念于念",
 		siteurl: "https://rainzt.cn/",
 		tags: ["友人"],
