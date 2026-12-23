@@ -44,7 +44,7 @@ export const friendsConfig: FriendLink[] = [
 	},
 	{
 		title: "朽丘秋雨",
-		imgurl: "https://cdn.jsdelivr.net/gh/sjhxlll/fuwari-img@master/2025-08-23/xiaoke-png.webp",
+		imgurl: "https://cdn-oss.koxiuqiu.cn/aicon.webp",
 		desc: "公益cdn(已关站)，好人",
 		siteurl: "https://koxiuqiu.cn",
 		tags: ["友人"],
