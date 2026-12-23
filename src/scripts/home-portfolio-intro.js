@@ -27,13 +27,13 @@ export {};
 	const defaultCharacterId =
 		intro?.getAttribute("data-default-character") || "character-03";
 	const defaultTopBannerId =
-		intro?.getAttribute("data-default-top-banner") || "wuthering";
+		intro?.getAttribute("data-default-top-banner") || "starlit";
 	const defaultBottomBannerId =
-		intro?.getAttribute("data-default-bottom-banner") || "wuthering";
+		intro?.getAttribute("data-default-bottom-banner") || "candlelit";
 	const defaultMobileTopBannerId =
-		intro?.getAttribute("data-default-mobile-top-banner") || "wuthering";
+		intro?.getAttribute("data-default-mobile-top-banner") || "starlit";
 	const defaultMobileBottomBannerId =
-		intro?.getAttribute("data-default-mobile-bottom-banner") || "wuthering";
+		intro?.getAttribute("data-default-mobile-bottom-banner") || "candlelit";
 	const characterOptions = (() => {
 		try {
 			return JSON.parse(intro?.getAttribute("data-character-options") || "[]");

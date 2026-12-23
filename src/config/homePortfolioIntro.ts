@@ -11,33 +11,28 @@ export const homePortfolioIntroSettings = {
 	bottomBannerStorageKey: "rainzt.home-portfolio-intro-bottom-banner.v1",
 	defaultEnabled: true,
 	defaultCharacterId: "character-03",
-	defaultTopBannerId: "wuthering",
-	defaultBottomBannerId: "wuthering",
-	defaultMobileTopBannerId: "wuthering",
-	defaultMobileBottomBannerId: "wuthering",
+	defaultTopBannerId: "starlit",
+	defaultBottomBannerId: "candlelit",
+	defaultMobileTopBannerId: "starlit",
+	defaultMobileBottomBannerId: "candlelit",
 	banners: {
 		desktop: {
 			top: [
 				{
-					id: "wuthering",
-					label: "千咲",
+					id: "starlit",
+					label: "月下星夜",
 					src: "/assets/images/home-truncated/intro-banner-top-wuthering.webp",
-				},
-				{
-					id: "original",
-					label: "菲比",
-					src: "/assets/images/home-truncated/b-2.webp",
 				},
 			],
 			bottom: [
 				{
-					id: "wuthering",
-					label: "千咲爱弥斯菲比",
+					id: "candlelit",
+					label: "古堡烛夜",
 					src: "/assets/images/home-truncated/intro-banner-bottom-wuthering.webp",
 				},
 				{
-					id: "original",
-					label: "弗洛洛达妮娅菲比",
+					id: "eighth",
+					label: "八周年生日",
 					src: "/assets/images/home-truncated/b-3.webp",
 				},
 			],
@@ -45,15 +40,15 @@ export const homePortfolioIntroSettings = {
 		mobile: {
 			top: [
 				{
-					id: "wuthering",
-					label: "千咲",
+					id: "starlit",
+					label: "月下星夜",
 					src: "/assets/images/home-truncated/intro-banner-mobile-top-wuthering.webp",
 				},
 			],
 			bottom: [
 				{
-					id: "wuthering",
-					label: "千咲爱弥斯菲比",
+					id: "candlelit",
+					label: "古堡烛夜",
 					src: "/assets/images/home-truncated/intro-banner-mobile-bottom-wuthering.webp",
 				},
 			],
@@ -62,31 +57,31 @@ export const homePortfolioIntroSettings = {
 	characters: [
 		{
 			id: "character-01",
-			label: "爱弥斯",
+			label: "园丁",
 			src: "/assets/images/home-truncated/character-01.webp",
 			thumbnail: "/assets/images/home-truncated/character-01.webp",
 		},
 		{
 			id: "character-02",
-			label: "爱弥斯",
+			label: "祭司",
 			src: "/assets/images/home-truncated/character-02.webp",
 			thumbnail: "/assets/images/home-truncated/character-02.webp",
 		},
 		{
 			id: "character-03",
-			label: "千咲（默认）",
+			label: "红夫人（默认）",
 			src: "/assets/images/home-truncated/character-03.webp",
 			thumbnail: "/assets/images/home-truncated/character-03.webp",
 		},
 		{
 			id: "character-04",
-			label: "爱弥斯",
+			label: "调香师",
 			src: "/assets/images/home-truncated/character-04.webp",
 			thumbnail: "/assets/images/home-truncated/character-04.webp",
 		},
 		{
-			id: "character-original",
-			label: "菲比",
+			id: "character-05",
+			label: "医生",
 			src: "/assets/images/home-truncated/b-1.webp",
 			thumbnail: "/assets/images/home-truncated/b-1.webp",
 		},
