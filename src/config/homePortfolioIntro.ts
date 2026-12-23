@@ -22,6 +22,10 @@ export const homePortfolioIntroSettings = {
 					id: "starlit",
 					label: "月下星夜",
 					src: "/assets/images/home-truncated/intro-banner-top-wuthering.webp",
+					thumb: "/assets/images/home-truncated/intro-thumb-starlit.webp",
+					avif: "/assets/images/home-truncated/intro-banner-top-wuthering.avif",
+					avifSrcset:
+						"/assets/images/home-truncated/intro-banner-top-wuthering-1600.avif 1600w, /assets/images/home-truncated/intro-banner-top-wuthering-2400.avif 2400w, /assets/images/home-truncated/intro-banner-top-wuthering.avif 3200w",
 				},
 			],
 			bottom: [
@@ -29,11 +33,19 @@ export const homePortfolioIntroSettings = {
 					id: "candlelit",
 					label: "古堡烛夜",
 					src: "/assets/images/home-truncated/intro-banner-bottom-wuthering.webp",
+					thumb: "/assets/images/home-truncated/intro-thumb-candlelit.webp",
+					avif: "/assets/images/home-truncated/intro-banner-bottom-wuthering.avif",
+					avifSrcset:
+						"/assets/images/home-truncated/intro-banner-bottom-wuthering-1600.avif 1600w, /assets/images/home-truncated/intro-banner-bottom-wuthering-2400.avif 2400w, /assets/images/home-truncated/intro-banner-bottom-wuthering.avif 3200w",
 				},
 				{
 					id: "eighth",
 					label: "八周年生日",
 					src: "/assets/images/home-truncated/b-3.webp",
+					thumb: "/assets/images/home-truncated/intro-thumb-eighth.webp",
+					avif: "/assets/images/home-truncated/b-3.avif",
+					avifSrcset:
+						"/assets/images/home-truncated/b-3-1600.avif 1600w, /assets/images/home-truncated/b-3-2400.avif 2400w, /assets/images/home-truncated/b-3.avif 3200w",
 				},
 			],
 		},
@@ -43,6 +55,9 @@ export const homePortfolioIntroSettings = {
 					id: "starlit",
 					label: "月下星夜",
 					src: "/assets/images/home-truncated/intro-banner-mobile-top-wuthering.webp",
+					avif: "/assets/images/home-truncated/intro-banner-mobile-top-wuthering.avif",
+					avifSrcset:
+						"/assets/images/home-truncated/intro-banner-mobile-top-wuthering-800.avif 800w, /assets/images/home-truncated/intro-banner-mobile-top-wuthering.avif 1280w",
 				},
 			],
 			bottom: [
@@ -50,6 +65,9 @@ export const homePortfolioIntroSettings = {
 					id: "candlelit",
 					label: "古堡烛夜",
 					src: "/assets/images/home-truncated/intro-banner-mobile-bottom-wuthering.webp",
+					avif: "/assets/images/home-truncated/intro-banner-mobile-bottom-wuthering.avif",
+					avifSrcset:
+						"/assets/images/home-truncated/intro-banner-mobile-bottom-wuthering-800.avif 800w, /assets/images/home-truncated/intro-banner-mobile-bottom-wuthering.avif 1280w",
 				},
 			],
 		},
@@ -59,31 +77,31 @@ export const homePortfolioIntroSettings = {
 			id: "character-01",
 			label: "园丁",
 			src: "/assets/images/home-truncated/character-01.webp",
-			thumbnail: "/assets/images/home-truncated/character-01.webp",
+			thumbnail: "/assets/images/home-truncated/character-01-thumb.webp",
 		},
 		{
 			id: "character-02",
 			label: "祭司",
 			src: "/assets/images/home-truncated/character-02.webp",
-			thumbnail: "/assets/images/home-truncated/character-02.webp",
+			thumbnail: "/assets/images/home-truncated/character-02-thumb.webp",
 		},
 		{
 			id: "character-03",
 			label: "红夫人（默认）",
 			src: "/assets/images/home-truncated/character-03.webp",
-			thumbnail: "/assets/images/home-truncated/character-03.webp",
+			thumbnail: "/assets/images/home-truncated/character-03-thumb.webp",
 		},
 		{
 			id: "character-04",
 			label: "调香师",
 			src: "/assets/images/home-truncated/character-04.webp",
-			thumbnail: "/assets/images/home-truncated/character-04.webp",
+			thumbnail: "/assets/images/home-truncated/character-04-thumb.webp",
 		},
 		{
 			id: "character-05",
 			label: "医生",
 			src: "/assets/images/home-truncated/b-1.webp",
-			thumbnail: "/assets/images/home-truncated/b-1.webp",
+			thumbnail: "/assets/images/home-truncated/b-1-thumb.webp",
 		},
 	],
 } as const;

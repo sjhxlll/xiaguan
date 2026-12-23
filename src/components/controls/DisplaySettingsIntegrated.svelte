@@ -1513,7 +1513,7 @@ $effect(() => {
                             class:ring-offset-transparent={selectedIntroTopBannerId === banner.id}
                             onclick={() => selectIntroBanner("top", banner.id)}
                         >
-                            <img src={banner.src} alt={banner.label} class="pointer-events-none absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
+                            <img src={banner.thumb ?? banner.src} alt={banner.label} class="pointer-events-none absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
                             <span class="absolute inset-x-0 bottom-0 bg-black/55 px-1 py-1 text-center text-[0.6rem] font-semibold text-white">
                                 {banner.label}
                             </span>
@@ -1540,7 +1540,7 @@ $effect(() => {
                             class:ring-offset-transparent={selectedIntroBottomBannerId === banner.id}
                             onclick={() => selectIntroBanner("bottom", banner.id)}
                         >
-                            <img src={banner.src} alt={banner.label} class="pointer-events-none absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
+                            <img src={banner.thumb ?? banner.src} alt={banner.label} class="pointer-events-none absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async" />
                             <span class="absolute inset-x-0 bottom-0 bg-black/55 px-1 py-1 text-center text-[0.6rem] font-semibold text-white">
                                 {banner.label}
                             </span>

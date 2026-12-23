@@ -58,27 +58,67 @@ const initialStyle = initialHome
 	<div class="home-portfolio-intro__backdrop"></div>
 	<div class="home-portfolio-intro__scenes">
 		<picture>
-			<source media="(max-width: 779px)" data-banner-src={defaultMobileTopBanner.src} />
+			<source
+				type="image/avif"
+				media="(max-width: 779px)"
+				data-banner-avif
+				sizes="100vw"
+				srcset={initialHome ? defaultMobileTopBanner.avifSrcset : undefined}
+			/>
+			<source
+				media="(max-width: 779px)"
+				data-banner-src
+				sizes="100vw"
+				srcset={initialHome ? defaultMobileTopBanner.src : undefined}
+			/>
+			<source
+				type="image/avif"
+				data-banner-avif
+				sizes="100vw"
+				srcset={initialHome ? defaultTopBanner.avifSrcset : undefined}
+			/>
 			<img
 				class="home-portfolio-intro__scene home-portfolio-intro__scene--top"
+				src={initialHome ? defaultTopBanner.src : undefined}
 				data-banner-src={defaultTopBanner.src}
 				data-banner-id={defaultTopBanner.id}
 				alt=""
 				aria-hidden="true"
 				decoding="async"
 				fetchpriority="high"
+				loading="lazy"
 			/>
 		</picture>
 		<picture>
-			<source media="(max-width: 779px)" data-banner-src={defaultMobileBottomBanner.src} />
+			<source
+				type="image/avif"
+				media="(max-width: 779px)"
+				data-banner-avif
+				sizes="100vw"
+				srcset={initialHome ? defaultMobileBottomBanner.avifSrcset : undefined}
+			/>
+			<source
+				media="(max-width: 779px)"
+				data-banner-src
+				sizes="100vw"
+				srcset={initialHome ? defaultMobileBottomBanner.src : undefined}
+			/>
+			<source
+				type="image/avif"
+				data-banner-avif
+				sizes="100vw"
+				srcset={initialHome ? defaultBottomBanner.avifSrcset : undefined}
+			/>
 			<img
 				class="home-portfolio-intro__scene home-portfolio-intro__scene--bottom"
+				src={initialHome ? defaultBottomBanner.src : undefined}
 				data-banner-src={defaultBottomBanner.src}
 				data-banner-id={defaultBottomBanner.id}
 				alt=""
 				aria-hidden="true"
 				decoding="async"
 				fetchpriority="high"
+				loading="lazy"
 			/>
 		</picture>
 	</div>
@@ -90,12 +130,14 @@ const initialStyle = initialHome
 	</div>
 	<img
 		class="home-portfolio-intro__character"
+		src={initialHome ? defaultCharacter.src : undefined}
 		data-character-src={defaultCharacter.src}
 		data-character-id={defaultCharacter.id}
 		alt=""
 		aria-hidden="true"
 		decoding="async"
 		fetchpriority="high"
+		loading="lazy"
 	/>
 	<div class="home-portfolio-intro__vignette"></div>
 </section>
@@ -112,7 +154,8 @@ const initialStyle = initialHome
 		src: url("/assets/fonts/NotoSerifSC-Intro-Black.ttf") format("truetype");
 		font-style: normal;
 		font-weight: 900;
-		font-display: swap;
+		/* 仅 4 个字的 3.7KB 子集字体：短阻塞比 swap 更稳，避免标题先闪回退字体再跳变。 */
+		font-display: block;
 	}
 
 	.home-portfolio-intro {
@@ -170,11 +213,14 @@ const initialStyle = initialHome
 		opacity: 1;
 		visibility: visible;
 		pointer-events: none;
-		animation: home-portfolio-intro-lift 1.1s cubic-bezier(0.7, 0, 0.17, 1) both;
+		/* 整幅画面像幕布一样被抽离，前段果断、末段轻柔收住，让下方首页自然露出。 */
+		animation: home-portfolio-intro-lift 1.4s cubic-bezier(0.36, 0, 0.25, 1) both;
 		transition: none;
 	}
 
 	.home-portfolio-intro.is-complete {
+		/* 已结束的开屏彻底移出布局：隐藏状态下懒加载图片不会被浏览器提前请求。 */
+		display: none !important;
 		visibility: hidden !important;
 		opacity: 0 !important;
 		pointer-events: none !important;
@@ -354,7 +400,7 @@ const initialStyle = initialHome
 
 	@keyframes home-portfolio-intro-lift {
 		from { transform: translate3d(0, 0, 0); }
-		to { transform: translate3d(0, -106svh, 0); }
+		to { transform: translate3d(0, -100%, 0); }
 	}
 
 	html.home-portfolio-intro-active,
@@ -373,25 +419,47 @@ const initialStyle = initialHome
 	}
 
 	#top-row.home-intro-navbar-boot,
-	html.home-portfolio-intro-active #top-row {
+	html.home-portfolio-intro-active #top-row:not(.home-intro-navbar-revealing) {
 		opacity: 0 !important;
 		pointer-events: none !important;
 		transform: translate3d(0, -130%, 0) !important;
 		transition: none !important;
 	}
 
-	#top-row.home-intro-navbar-boot,
-	#top-row.home-intro-navbar-reset {
+	#top-row.home-intro-navbar-boot {
 		transition: none !important;
 	}
 
 	#top-row.home-intro-navbar-revealing {
-		/* The actual reveal runs through Web Animations so it cannot be collapsed into one paint. */
+		/* 幕布上移约六成时导航栏接棒落下；在幕布完全离场前后同步到位，退场与入场没有空帧。 */
+		animation: home-intro-navbar-enter 0.56s 0.82s cubic-bezier(0.32, 0, 0.2, 1) both;
 		transition: none !important;
+	}
+
+	@keyframes home-intro-navbar-enter {
+		0% { opacity: 0; transform: translate3d(0, -12px, 0); }
+		100% { opacity: 1; transform: translate3d(0, 0, 0); }
+	}
+
+	/* 减少动态效果的用户：开屏直接让位给首页，不隐藏内容，也不播放任何位移动画。 */
+	@media (prefers-reduced-motion: reduce) {
+		.home-portfolio-intro--boot {
+			display: none !important;
+			visibility: hidden !important;
+			opacity: 0 !important;
+			pointer-events: none !important;
+		}
+
+		html #top-row.home-intro-navbar-boot {
+			opacity: 1 !important;
+			pointer-events: auto !important;
+			transform: none !important;
+		}
 	}
 
 	/* A returning visit in the same tab should never flash the boot overlay or hide the navbar. */
 	html.home-portfolio-intro-seen .home-portfolio-intro--boot {
+		display: none !important;
 		visibility: hidden !important;
 		opacity: 0 !important;
 		pointer-events: none !important;
@@ -400,6 +468,7 @@ const initialStyle = initialHome
 	/* A disabled intro should never leave a boot overlay or hidden navbar behind while
 	   the client bundle is being hydrated. */
 	html.home-portfolio-intro-disabled .home-portfolio-intro--boot {
+		display: none !important;
 		visibility: hidden !important;
 		opacity: 0 !important;
 		pointer-events: none !important;

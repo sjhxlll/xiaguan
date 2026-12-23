@@ -9,7 +9,6 @@ export {};
 	let finishTimer = 0;
 	let activeTimer = 0;
 	let playbackToken = 0;
-	let navbarRevealAnimation = null;
 	const introSessionKey = "rainzt.home-portfolio-intro-seen.v1";
 	const intro = document.getElementById("home-portfolio-intro");
 	const introEnabledStorageKey =
@@ -129,9 +128,14 @@ export {};
 			`.home-portfolio-intro__scene--${position}`,
 		);
 		if (!banner || !(image instanceof HTMLImageElement)) return;
-		const source = image.closest("picture")?.querySelector("source");
-		if (source && source.getAttribute("srcset") !== banner.src)
-			source.setAttribute("srcset", banner.src);
+		const sources = image.closest("picture")?.querySelectorAll("source") ?? [];
+		for (const source of sources) {
+			const nextSrcset = source.hasAttribute("data-banner-avif")
+				? banner.avifSrcset || banner.avif || banner.src
+				: banner.src;
+			if (source.getAttribute("srcset") !== nextSrcset)
+				source.setAttribute("srcset", nextSrcset);
+		}
 		if (image.getAttribute("src") !== banner.src)
 			image.setAttribute("src", banner.src);
 		image.setAttribute("data-banner-id", banner.id);
@@ -185,77 +189,25 @@ export {};
 		finishTimer = 0;
 	};
 
-	const cancelNavbarReveal = (navbar) => {
-		if (navbarRevealAnimation) {
-			const animation = navbarRevealAnimation;
-			navbarRevealAnimation = null;
-			animation.cancel();
-		}
-		navbar?.classList.remove("home-intro-navbar-revealing");
-		navbar?.style.removeProperty("will-change");
-	};
-
-	const revealNavbar = (navbar) => {
-		navbar.classList.add("home-intro-navbar-revealing");
-		navbar.style.setProperty("will-change", "transform, opacity");
-
-		// WAAPI gives this transition its own compositor timeline. It avoids the browser
-		// collapsing the hidden and visible CSS states into one frame when the intro ends.
-		const animation = navbar.animate(
-			[
-				{ opacity: 0, transform: "translate3d(0, -135%, 0)" },
-				{ opacity: 0.76, transform: "translate3d(0, -23%, 0)", offset: 0.68 },
-				{ opacity: 1, transform: "translate3d(0, 0, 0)" },
-			],
-			{
-				duration: 1050,
-				easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-				fill: "both",
-			},
-		);
-
-		navbarRevealAnimation = animation;
-		const cleanup = () => {
-			if (navbarRevealAnimation !== animation) return;
-			navbarRevealAnimation = null;
-			navbar.classList.remove(
+	const setDocumentLock = (locked) => {
+		const navbar = document.getElementById("top-row");
+		const root = document.documentElement;
+		if (locked) {
+			navbar?.classList.remove(
 				"home-intro-navbar-reset",
 				"home-intro-navbar-revealing",
 			);
-			navbar.style.removeProperty("will-change");
-		};
-		animation.onfinish = cleanup;
-		animation.oncancel = cleanup;
-	};
-
-	const setDocumentLock = (locked) => {
-		const navbar = document.getElementById("top-row");
-		if (locked) {
-			cancelNavbarReveal(navbar);
-			navbar?.classList.remove("home-intro-navbar-reset");
-			document.documentElement.classList.add("home-portfolio-intro-active");
+			root.classList.add("home-portfolio-intro-active");
 			document.body.classList.add("home-portfolio-intro-active");
 			return;
 		}
 
-		const wasLocked = document.documentElement.classList.contains(
-			"home-portfolio-intro-active",
-		);
-		cancelNavbarReveal(navbar);
-		navbar?.classList.add("home-intro-navbar-reset");
-		document.documentElement.classList.remove("home-portfolio-intro-active");
+		root.classList.remove("home-portfolio-intro-active");
 		document.body.classList.remove("home-portfolio-intro-active");
-		navbar?.classList.remove("home-intro-navbar-boot");
-		if (!navbar) return;
-
-		if (wasLocked) {
-			revealNavbar(navbar);
-			return;
-		}
-
-		void navbar.offsetWidth;
-		window.requestAnimationFrame(() =>
-			navbar.classList.remove("home-intro-navbar-reset"),
+		navbar?.classList.remove(
+			"home-intro-navbar-boot",
+			"home-intro-navbar-reset",
+			"home-intro-navbar-revealing",
 		);
 	};
 
@@ -302,11 +254,25 @@ export {};
 		setDocumentLock(false);
 	};
 
+	const prefersReducedMotion = () =>
+		window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+
 	const finishIntro = (intro, token) => {
 		if (token !== playbackToken) return;
+		const navbar = document.getElementById("top-row");
+		// 导航栏在幕布上移的后半段从上方轻轻落下，和开屏退场共用同一条时间线。
+		navbar?.classList.remove(
+			"home-intro-navbar-boot",
+			"home-intro-navbar-reset",
+		);
+		navbar?.classList.add("home-intro-navbar-revealing");
 		intro.classList.add("is-finishing");
-		finishTimer = window.setTimeout(() => {
-			if (token !== playbackToken) return;
+
+		let settled = false;
+		const complete = () => {
+			if (settled || token !== playbackToken) return;
+			settled = true;
+			clearTimers();
 			intro.classList.remove(
 				"home-portfolio-intro--boot",
 				"is-preparing",
@@ -317,12 +283,28 @@ export {};
 			intro.setAttribute("aria-hidden", "true");
 			setDocumentLock(false);
 			notifyIntroComplete(intro);
-		}, 1150);
+		};
+
+		// 以幕布位移动画真正结束的时刻收尾：不同刷新率、后台标签页都不会被截断或空等。
+		const lift = intro
+			.getAnimations?.()
+			.find(
+				(animation) => animation.animationName === "home-portfolio-intro-lift",
+			);
+		if (lift?.finished) {
+			lift.finished.then(complete, () => undefined);
+		}
+		// 兜底：动画被系统或脚本意外取消时，也保证主内容能恢复交互。
+		finishTimer = window.setTimeout(complete, 1800);
 	};
 
 	const playIntro = async (intro, { force = false, markSeen = true } = {}) => {
 		clearTimers();
-		if (!isIntroEnabled() || (!force && hasSeenIntro())) {
+		if (
+			!isIntroEnabled() ||
+			prefersReducedMotion() ||
+			(!force && hasSeenIntro())
+		) {
 			resetIntro(intro);
 			notifyIntroComplete(intro);
 			return;
@@ -376,7 +358,7 @@ export {};
 			syncCharacter(intro);
 			syncBanners(intro);
 		}
-		if (!isIntroEnabled()) {
+		if (!isIntroEnabled() || prefersReducedMotion()) {
 			resetIntro(intro);
 			notifyIntroComplete(intro);
 			wasHome = onHome;
