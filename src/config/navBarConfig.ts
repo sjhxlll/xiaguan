@@ -11,10 +11,8 @@ import {
 // ============================================================================
 const getDynamicNavBarConfig = (): NavBarConfig => {
 	// 基础导航栏链接
-	const links: NavBarLink[] = [
-		// 主页
-		LinkPresets.Home,
-	];
+	// 左上角站点图标已链接博客首页，这里只保留旧站「主页」到主站的外链。
+	const links: NavBarLink[] = [];
 
 	// 文章及其子菜单
 	links.push({

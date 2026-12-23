@@ -3,7 +3,7 @@
 // 优化的全局音乐播放器组件，支持无缝跨页面播放
 ---
 
-<div class="music-player-card pb-4 card-base">
+<div class="music-player-card is-collapsed pb-4 card-base">
     <div class="flex items-center justify-between pr-3">
         <div class="font-bold transition text-lg text-neutral-900 dark:text-neutral-100 relative ml-8 mt-4 mb-2
           before:w-1 before:h-4 before:rounded-md before:bg-[var(--primary)]
@@ -14,8 +14,8 @@
             type="button"
             class="btn-plain mt-2 h-8 w-8 rounded-lg"
             id="music-player-collapse"
-            aria-label="收起音乐播放器"
-            aria-expanded="true"
+            aria-label="展开音乐播放器"
+            aria-expanded="false"
             aria-controls="music-player-content"
         >
             <svg class="music-player-collapse-icon h-5 w-5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -24,7 +24,7 @@
         </button>
     </div>
 
-    <div id="music-player-content">
+    <div id="music-player-content" hidden>
         <div class="px-4" id="music-player-container"></div>
     </div>
 </div>
@@ -72,9 +72,11 @@ function setMusicPlayerCollapsed(collapsed) {
 }
 
 function setupMusicPlayerCollapse() {
-    let collapsed = false;
+    // 首次进入时默认只显示标题栏，点击后再展开；玩家主动切换过的状态在当前会话内保留。
+    let collapsed = true;
     try {
-        collapsed = sessionStorage.getItem('musicPlayerCollapsed') === 'true';
+        const saved = sessionStorage.getItem('musicPlayerCollapsed');
+        if (saved !== null) collapsed = saved === 'true';
     } catch (e) {
         console.log('读取播放器折叠状态失败:', e);
     }

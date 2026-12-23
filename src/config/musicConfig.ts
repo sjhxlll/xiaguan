@@ -7,7 +7,7 @@ export const musicPlayerConfig: MusicPlayerConfig = {
 	// 1. 侧边栏：在sidebarConfig.ts侧边栏配置把音乐组件enable设为false禁用即可
 	// 2. 导航栏：在本配置文件把showInNavbar设为false禁用即可
 
-	// 旧站播放器固定在右下角，不另在导航栏显示模板播放器入口
+	// 旧站播放器固定在左下角，不另在导航栏显示模板播放器入口
 	showInNavbar: false,
 
 	// 使用方式："meting" 使用 Meting API，"local" 使用本地音乐列表

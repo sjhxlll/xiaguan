@@ -950,11 +950,11 @@ body.wallpaper-transparent #navbar.firefly-navbar.scrolled > .firefly-nav-shell 
  * 紧凑笔记本导航
  *
  * 1920px 的笔记本在 Windows 缩放或浏览器缩放后，实际 CSS 视口常常只有
- * 1100～1400px。此时完整菜单、搜索框和六个工具按钮同时出现会挤占同一行，
- * 最终看起来像是文字被工具区遮住。菜单在真正放不下之前切换为抽屉入口，
- * 保留所有功能，同时让搜索改为图标触发的面板。
+ * 1100～1700px。完整菜单、搜索框和工具按钮在这一区间会挤占同一行，
+ * 主题下拉甚至会盖住搜索框。在 1750px 及以下切换为抽屉入口，搜索改为
+ * 图标触发的面板，并留出安全间距，避免搜索被导航项遮挡。
  */
-@media (max-width: 1440px) {
+@media (max-width: 1750px) {
     #navbar.firefly-navbar .nav-container {
         grid-template-columns: minmax(0, 1fr) auto;
         padding-inline: 0;

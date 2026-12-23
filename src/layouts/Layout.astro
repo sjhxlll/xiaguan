@@ -676,7 +676,7 @@ const canonicalUrl = new URL(
     <ConfigCarrier />
     <slot />
     <!-- 旧站全局音乐播放器：放在 Swup 容器之外，切页时保留同一个播放实例 -->
-    <div id="global-music-player" class="fixed bottom-4 right-4 z-40 max-w-sm">
+    <div id="global-music-player" class="fixed bottom-4 left-4 z-40 max-w-sm">
       <MusicPlayer />
     </div>
     <div id="route-white-screen" aria-hidden="true"></div>
@@ -878,7 +878,8 @@ const canonicalUrl = new URL(
 
   @media (max-width: 768px) {
     #global-music-player {
-      right: 0.5rem;
+      right: auto;
+      left: 0.5rem;
       bottom: 0.5rem;
       width: calc(100vw - 1rem);
       max-width: calc(100vw - 1rem);
