@@ -21,7 +21,6 @@
   "public:images/footer-orbit/moon.webp": "bab6b3c0bcb9c0bbb7",
   "public:images/footer-orbit/earth.webp": "7583987e899075829d",
   "src:assets/images/icp-miit.png": "f255199b66609a6161",
-  "src:assets/images/footer-animals.webp": "574b4d5c545ca0858d",
   "src:assets/images/firefly.webp": "2c493f293729405036",
   "src:assets/images/cover.webp": "756a93645c847c6b7e",
   "src:assets/images/chaoc-tingyu-avatar.webp": "f8d8e5f0d0dfeabecf",
@@ -240,5 +239,6 @@
   "public:assets/images/wallpaper/identity-v/identity-v-desktop-04.webp": "553f495035415e4752",
   "public:assets/images/wallpaper/identity-v/identity-v-desktop-03.webp": "7f7a81b59d7dc59d8d",
   "public:assets/images/wallpaper/identity-v/identity-v-desktop-02.webp": "9ab4b1a2b2b9969090",
-  "public:assets/images/wallpaper/identity-v/identity-v-desktop-01.webp": "a5b7b3a8beba91aa9f"
+  "public:assets/images/wallpaper/identity-v/identity-v-desktop-01.webp": "a5b7b3a8beba91aa9f",
+  "src:assets/images/footer-identity-v.webp": "3134382727270e0e13"
 }

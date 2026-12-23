@@ -29,7 +29,7 @@
 	gap: 0.72rem;
 }
 
-.site-footer-animals {
+.site-footer-characters {
 	display: flex;
 	width: min(100%, 53.25rem);
 	min-height: 4.85rem;
@@ -38,7 +38,7 @@
 	overflow: hidden;
 }
 
-.site-footer-animals img {
+.site-footer-characters img {
 	display: block;
 	width: min(100%, 53.25rem);
 	height: auto;
@@ -430,7 +430,7 @@ a.site-footer-stack__badge:focus-visible {
 		gap: 0.62rem;
 	}
 
-	.site-footer-animals { min-height: 3.8rem; }
+	.site-footer-characters { min-height: 3.8rem; }
 	.site-footer-stack { gap: 0.32rem; }
 	.site-footer-stack__badge { min-height: 1.5rem; padding-inline: 0.48rem; font-size: 0.63rem; }
 	.site-footer__nav { gap: 1.1rem; }
