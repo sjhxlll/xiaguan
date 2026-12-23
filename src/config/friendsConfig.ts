@@ -35,7 +35,7 @@ export const friendsConfig: FriendLink[] = [
 	{
 		title: "TomyJan",
 		imgurl: "https://public-cdn.tomys.top/head.png",
-		desc: "想了解的博主之一！",
+		desc: "一只菜的要死还每天不努力只知道bbll娱乐至死的废柴",
 		siteurl: "https://blog.tomys.top",
 		tags: ["契机"],
 		recommendationReason: "“最开始的.top、alist认识契机...”",
@@ -45,10 +45,10 @@ export const friendsConfig: FriendLink[] = [
 	{
 		title: "朽丘秋雨",
 		imgurl: "https://cdn-oss.koxiuqiu.cn/aicon.webp",
-		desc: "公益cdn(已关站)，好人",
+		desc: "一定会和喜欢的人在夏日夜晚牵手慢步",
 		siteurl: "https://koxiuqiu.cn",
 		tags: ["友人"],
-		recommendationReason: "“一定会和喜欢的人在夏日夜晚牵手慢步”",
+		recommendationReason: "“公益cdn(已关站)，好人群友”",
 		weight: 30,
 		enabled: true,
 	},
