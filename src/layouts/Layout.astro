@@ -8,7 +8,7 @@ import FriendsRuntimeManager from "@components/friends/FriendsRuntimeManager.ast
 import ChangelogManager from "@components/features/ChangelogManager.astro";
 import FancyboxManager from "@components/features/FancyboxManager.astro";
 import FontSetup from "@components/features/FontSetup.astro";
-import MusicPlayer from "@components/features/MusicPlayer.astro";
+import MusicManager from "@components/features/MusicManager.astro";
 import RecommendedStarFlowManager from "@components/features/RecommendedStarFlowManager.astro";
 import SakuraEffect from "@components/features/SakuraEffect.astro";
 import VisitorDefaultsSync from "@components/features/VisitorDefaultsSync.astro";
@@ -651,10 +651,6 @@ const canonicalUrl = new URL(
 
     <!-- Font Setup (Astro Font API) -->
     <FontSetup />
-    <!-- 用户旧站使用的 APlayer + Meting（固定版本，本地托管） -->
-    <link rel="stylesheet" href="/vendor/aplayer/APlayer.min.css" />
-    <script is:inline defer data-swup-ignore-script src="/vendor/aplayer/APlayer.min.js"></script>
-    <script is:inline defer data-swup-ignore-script src="/vendor/meting/Meting.min.js"></script>
   </head>
   <body
     class="min-h-screen"
@@ -674,11 +670,8 @@ const canonicalUrl = new URL(
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
     {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
     <ConfigCarrier />
+    <MusicManager />
     <slot />
-    <!-- 旧站全局音乐播放器：放在 Swup 容器之外，切页时保留同一个播放实例 -->
-    <div id="global-music-player" class="fixed bottom-4 left-4 z-40 max-w-sm">
-      <MusicPlayer />
-    </div>
     <div id="route-white-screen" aria-hidden="true"></div>
 
 
@@ -859,169 +852,6 @@ const canonicalUrl = new URL(
   }
 </style>
 
-<style is:global>
-  /* 沿用旧站全局音乐播放器的位置、阴影和入场动画 */
-  #global-music-player {
-    /* 与左侧「今日一言」、分类、标签等侧栏卡片同宽（md:max-w-70 / 17.5rem）。 */
-    width: 17.5rem;
-    max-width: calc(100vw - 2rem);
-    pointer-events: auto;
-    transition: all 300ms ease-in-out;
-  }
-
-  #global-music-player .card-base {
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    animation: global-music-player-slide-in-up 0.5s ease-out 0.3s both;
-  }
-
-  #global-music-player .aplayer {
-    width: 100%;
-  }
-
-  /* 侧栏宽度的播放器采用紧凑排版：缩小封面，让进度条和歌曲列表仍有足够空间。 */
-  @media (min-width: 768px) {
-    #global-music-player .aplayer.aplayer-withlrc .aplayer-pic {
-      width: 66px;
-      height: 66px;
-      margin-top: 12px;
-      border-radius: 0.5rem;
-      overflow: hidden;
-    }
-
-    #global-music-player .aplayer.aplayer-withlrc .aplayer-info {
-      height: 90px;
-      margin-left: 66px;
-      padding: 8px 8px 0 9px;
-    }
-
-    #global-music-player .aplayer .aplayer-info .aplayer-music {
-      height: 20px;
-      margin: 0 0 2px 3px;
-      padding-bottom: 0;
-    }
-
-    #global-music-player .aplayer .aplayer-info .aplayer-lrc {
-      height: 16px;
-      margin: 0 0 2px 3px;
-      text-align: left;
-    }
-
-    #global-music-player .aplayer .aplayer-info .aplayer-lrc p {
-      height: 16px !important;
-      font-size: 11px;
-      line-height: 16px !important;
-    }
-
-    #global-music-player .aplayer .aplayer-info .aplayer-controller {
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    #global-music-player .aplayer .aplayer-info .aplayer-controller .aplayer-bar-wrap {
-      order: 1;
-      flex: 0 0 100%;
-      box-sizing: border-box;
-      height: 17px;
-      margin: 0;
-      padding: 5px 0 3px;
-    }
-
-    #global-music-player .aplayer .aplayer-bar,
-    #global-music-player .aplayer .aplayer-loaded,
-    #global-music-player .aplayer .aplayer-played {
-      height: 3px;
-      border-radius: 999px;
-    }
-
-    #global-music-player .aplayer .aplayer-info .aplayer-controller .aplayer-time {
-      display: flex;
-      align-items: center;
-      order: 2;
-      right: auto;
-      bottom: auto;
-      width: 100%;
-      height: 16px;
-      padding-left: 0;
-      font-size: 10px;
-      line-height: 16px;
-    }
-
-    #global-music-player .aplayer .aplayer-time .aplayer-time-inner {
-      margin-right: auto;
-      white-space: nowrap;
-    }
-
-    /* APlayer 在较窄时默认隐藏菜单按钮；紧凑排版下保留它，确保仍能打开歌单。 */
-    #global-music-player .aplayer .aplayer-info .aplayer-controller .aplayer-time .aplayer-icon.aplayer-icon-menu {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      margin-left: 3px;
-    }
-
-    #global-music-player .aplayer .aplayer-info .aplayer-controller .aplayer-volume-wrap {
-      display: inline-flex;
-      align-items: center;
-      height: 16px;
-      margin-left: 1px;
-    }
-
-    /* 歌单收进 246px 的内宽后，长歌名和歌手名用省略号收尾，避免互相挤压。 */
-    #global-music-player .aplayer .aplayer-list ol li {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0 10px;
-    }
-
-    #global-music-player .aplayer .aplayer-list ol li .aplayer-list-index {
-      flex: none;
-      margin-right: 0;
-    }
-
-    #global-music-player .aplayer .aplayer-list ol li .aplayer-list-title {
-      flex: 1 1 0;
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    #global-music-player .aplayer .aplayer-list ol li .aplayer-list-author {
-      flex: 0 1 42%;
-      min-width: 0;
-      float: none;
-      overflow: hidden;
-      text-align: right;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  }
-
-  /* 手机上侧栏卡片改为通栏卡片，播放器继续与它们保持同宽；768px 时仍对齐 280px 侧栏。 */
-  @media (max-width: 767px) {
-    #global-music-player {
-      right: auto;
-      left: 0.5rem;
-      bottom: 0.5rem;
-      width: calc(100vw - 1rem);
-      max-width: calc(100vw - 1rem);
-    }
-  }
-
-  @keyframes global-music-player-slide-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>
 
 <script>
 	if (document.documentElement.dataset.siteTheme === "pure") {

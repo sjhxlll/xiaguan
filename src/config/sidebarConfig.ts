@@ -71,8 +71,8 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 		{
 			// 组件类型：音乐播放器
 			type: "music",
-			// 使用 Layout 中全局移植的旧站 APlayer，不重复挂载模板播放器
-			enable: false,
+			// 是否启用该组件
+			enable: true,
 			// 组件位置
 			position: "sticky",
 			// 是否在文章详情页显示
@@ -271,8 +271,8 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 		{
 			// 组件类型：音乐播放器
 			type: "music",
-			// 使用 Layout 中全局移植的旧站 APlayer，不重复挂载模板播放器
-			enable: false,
+			// 是否启用该组件
+			enable: true,
 			// 文章页正文后不再堆叠侧栏卡片，保留正文与页脚的阅读空间
 			showOnPostPage: false,
 		},
