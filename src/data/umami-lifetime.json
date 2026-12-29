@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "websiteId": "1fc8a468-c750-47a1-aa80-d21eb413504a",
   "timezone": "Asia/Shanghai",
-  "lastSyncedAt": "2026-12-27T23:00:24.685Z",
-  "latestDay": "2026-12-28",
+  "lastSyncedAt": "2026-12-29T02:31:50.376Z",
+  "latestDay": "2026-12-29",
   "latestDayCounts": {
-    "visitors": 3,
-    "pageviews": 3
+    "visitors": 5,
+    "pageviews": 5
   },
   "totals": {
-    "visitors": 105,
-    "pageviews": 199
+    "visitors": 124,
+    "pageviews": 219
   },
   "days": {
     "2026-12-22": {
@@ -38,8 +38,12 @@
       "pageviews": 26
     },
     "2026-12-28": {
-      "visitors": 3,
-      "pageviews": 3
+      "visitors": 17,
+      "pageviews": 18
+    },
+    "2026-12-29": {
+      "visitors": 5,
+      "pageviews": 5
     }
   }
 }
